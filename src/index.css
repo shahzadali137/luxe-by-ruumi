@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@300;400;500;600;700&family=Montserrat:wght@100;200;300;400;500;600&family=Tajawal:wght@200;300;400;500;700&display=swap');
+
+:root {
+  --color-bg: #070021;
+  --color-bg-rgb: 7, 0, 33;
+  --color-gold: #B89E66;
+  --color-gold-rgb: 184, 158, 102;
+  --color-text-light: #F4F4F6;
+  --color-text-muted: rgba(244, 244, 246, 0.6);
+  --color-card-bg: rgba(7, 0, 33, 0.45);
+  
+  --font-serif: 'Cinzel', serif;
+  --font-sans: 'Montserrat', sans-serif;
+  
+  --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background-color: var(--color-bg);
+  color: var(--color-text-light);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  width: 100%;
+  min-height: 100vh;
+  font-size: 17.5px; /* Perfect scale for both localhost and production Netlify environments */
+  /* Hide scrollbar by default for premium visual container, or styled */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) var(--color-bg);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d6bb82;
+}
+
+/* Glassmorphism Styles - Coded with GPU acceleration layer promotions to prevent scroll jank */
+.glass-card {
+  background: var(--color-card-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(184, 158, 102, 0.15);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: var(--transition-smooth);
+  
+  /* Force GPU thread promotion */
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.glass-card:hover {
+  border-color: rgba(184, 158, 102, 0.35);
+  box-shadow: 0 12px 40px 0 rgba(184, 158, 102, 0.08);
+}
+
+/* Typography styles */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.text-gold {
+  color: var(--color-gold);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(184, 158, 102, 0.25);
+}
+
+/* Utilities */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main Container Layouts */
+.main-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+/* Three.js Canvas container should be fixed to the background */
+.canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none; /* Let clicks pass through to DOM content if needed, except R3F can handle its own events */
+}
+
+/* Scroll content overlays */
+.scroll-container {
+  position: relative;
+  width: 100%;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* Luxury button styling */
+.btn-luxury {
+  position: relative;
+  display: inline-block;
+  padding: 14px 32px;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--color-text-light);
+  background: transparent;
+  border: 1px solid var(--color-gold);
+  border-radius: 0;
+  cursor: pointer;
+  overflow: hidden;
+  text-transform: uppercase;
+  transition: var(--transition-fast);
+  text-decoration: none;
+}
+
+.btn-luxury::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(184, 158, 102, 0.2),
+    transparent
+  );
+  transition: all 0.6s ease;
+}
+
+.btn-luxury:hover::before {
+  left: 100%;
+}
+
+.btn-luxury:hover {
+  background-color: var(--color-gold);
+  color: var(--color-bg);
+  box-shadow: 0 0 20px rgba(184, 158, 102, 0.4);
+}
+
+/* Section styling */
+.scroll-section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10% 8%;
+  position: relative;
+}
+
+#threshold {
+  padding-top: 190px !important; /* Safe spacing to push content below the fixed header gradient */
+}
+
+@media (max-width: 768px) {
+  .scroll-section {
+    padding: 20% 6%;
+  }
+  #threshold {
+    padding-top: 150px !important; /* Mobile safe spacing */
+  }
+}
+
+/* Main Header Custom Layout and Responsiveness */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  z-index: 100;
+  pointer-events: auto;
+  background: linear-gradient(to bottom, rgba(7, 0, 33, 0.95) 0%, rgba(7, 0, 33, 0) 100%);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.main-header img {
+  height: 110px;
+  object-fit: contain;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Brand Wordmark Text Styles */
+.brand-title {
+  font-family: var(--font-serif); 
+  color: var(--color-gold); 
+  font-size: 3.1rem; /* Bypassed to larger size */
+  letter-spacing: 0.18em;
+  font-weight: 300;
+  text-transform: uppercase;
+  text-align: left;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-subtitle {
+  font-family: var(--font-serif); 
+  color: var(--color-gold); 
+  font-size: 1.3rem; /* Bypassed to larger size */
+  letter-spacing: 0.15em;
+  font-style: italic;
+  opacity: 0.95;
+  margin-top: -2px;
+  text-align: left;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-arabic {
+  font-family: var(--font-serif);
+  color: var(--color-gold);
+  font-size: 1.35rem; /* Bypassed to larger size */
+  font-weight: 400;
+  text-align: left;
+  margin-top: 2px;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 768px) {
+  .main-header {
+    position: fixed; /* Keep fixed to top on mobile so brand remains visible */
+    height: 120px;
+    background: linear-gradient(to bottom, rgba(7, 0, 33, 0.98) 0%, rgba(7, 0, 33, 0) 100%);
+    padding: 0 6% !important; /* Perfect left alignment matching mobile sections */
+  }
+  .main-header img {
+    height: 80px !important; /* Slightly larger logo on mobile to match font size */
+  }
+  .brand-title {
+    font-size: 2.1rem; /* Larger sizes on mobile */
+    letter-spacing: 0.15em;
+  }
+  .brand-subtitle {
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+  }
+  .brand-arabic {
+    font-size: 1.0rem;
+    margin-top: 1px;
+  }
+}
+
+/* Arabic (RTL) specific overrides */
+.ar-lang {
+  --font-serif: 'Amiri', serif;
+  --font-sans: 'Tajawal', sans-serif;
+  direction: rtl;
+}
+
+/* Adjust typographic sizing for Arabic characters, which need to be slightly larger */
+.ar-lang p {
+  font-size: 1.35rem !important; /* Bigger, clear body copy */
+  line-height: 1.95 !important;
+  letter-spacing: 0.01em !important;
+}
+
+.ar-lang h1 {
+  font-size: clamp(3.0rem, 6.5vw, 5.2rem) !important;
+  line-height: 1.3 !important;
+}
+
+.ar-lang h2 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem) !important;
+  line-height: 1.3 !important;
+}
+
+.ar-lang h3 {
+  font-size: 1.85rem !important;
+}
+
+.ar-lang h4 {
+  font-size: 1.45rem !important;
+}
+
+.ar-lang .brand-title {
+  font-size: 2.2rem;
+  letter-spacing: 0.05em;
+}
+
+.ar-lang .brand-subtitle {
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+}
+
+.ar-lang .brand-arabic {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.ar-lang .btn-luxury {
+  font-family: var(--font-sans) !important; /* Clean Tajawal sans-serif for high button readability */
+  font-weight: 500 !important;
+  font-size: 1.15rem !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* Align brand texts in RTL */
+.ar-lang .brand-title,
+.ar-lang .brand-subtitle,
+.ar-lang .brand-arabic {
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .ar-lang .brand-title {
+    font-size: 1.6rem;
+  }
+  .ar-lang .brand-subtitle {
+    font-size: 0.8rem;
+  }
+  .ar-lang .brand-arabic {
+    font-size: 1.05rem;
+  }
+  .ar-lang p {
+    font-size: 1.15rem !important; /* High mobile legibility */
+  }
+  .ar-lang .btn-luxury {
+    font-size: 1.05rem !important;
+  }
+}
